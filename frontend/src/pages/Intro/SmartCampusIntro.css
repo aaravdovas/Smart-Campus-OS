@@ -1,0 +1,354 @@
+/* =========================================
+   SMART CAMPUS OS - CINEMATIC INTRO
+   ========================================= */
+
+.native-campus-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #030c2e;
+  color: #ffffff;
+  font-family: Inter, Arial, sans-serif;
+
+  opacity: 1;
+  transition: opacity 550ms ease;
+}
+
+.native-campus-intro--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Original Three.js animation */
+
+.native-campus-intro__scene {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  background: #030c2e;
+}
+
+/* Top-right Skip Intro */
+
+.native-campus-intro__skip {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  z-index: 20;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  padding: 12px 20px;
+
+  border: 1px solid rgba(143, 220, 255, 0.45);
+  border-radius: 999px;
+
+  background: rgba(8, 28, 84, 0.55);
+  color: #ffffff;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.native-campus-intro__skip:hover {
+  background: rgba(28, 88, 164, 0.65);
+  border-color: #8fdcff;
+  transform: translateY(-2px);
+}
+
+.native-campus-intro__skip span {
+  font-size: 19px;
+}
+
+/* Final screen overlay */
+
+.native-campus-intro__decision {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(2, 10, 36, 0.28);
+
+  animation: intro-decision-reveal 650ms ease both;
+}
+
+@keyframes intro-decision-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Premium glass panel */
+
+.native-campus-intro__card {
+  width: min(100%, 650px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 46px 36px;
+
+  border: 1px solid rgba(143, 220, 255, 0.35);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(7, 30, 82, 0.88),
+    rgba(3, 13, 43, 0.85)
+  );
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.35),
+    0 0 45px rgba(55, 147, 255, 0.12);
+
+  text-align: center;
+
+  animation: intro-card-rise 650ms ease both;
+}
+
+@keyframes intro-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.native-campus-intro__eyebrow {
+  color: #8fdcff;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.native-campus-intro__card h1 {
+  margin: 20px 0 12px;
+
+  color: #ffffff;
+
+  font-size: clamp(25px, 4vw, 39px);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.25;
+}
+
+.native-campus-intro__card p {
+  margin: 0;
+
+  color: #bdd6f5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Final action buttons */
+
+.native-campus-intro__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.native-campus-intro__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 49px;
+  padding: 13px 22px;
+
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.native-campus-intro__actions button:hover {
+  transform: translateY(-3px);
+}
+
+/* Replay Intro */
+
+.native-campus-intro__replay {
+  border: 1px solid rgba(143, 220, 255, 0.5);
+
+  background: rgba(143, 220, 255, 0.08);
+  color: #ffffff;
+}
+
+.native-campus-intro__replay:hover {
+  background: rgba(143, 220, 255, 0.18);
+}
+
+.native-campus-intro__replay span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* Go to Login */
+
+.native-campus-intro__login {
+  border: 1px solid #52ccff;
+
+  background: linear-gradient(
+    135deg,
+    #62ddff,
+    #269df0
+  );
+
+  color: #041532;
+
+  box-shadow: 0 5px 25px rgba(40, 174, 255, 0.2);
+}
+
+.native-campus-intro__login:hover {
+  box-shadow: 0 8px 30px rgba(40, 174, 255, 0.35);
+}
+
+.native-campus-intro__login span {
+  font-size: 19px;
+}
+
+/* Keyboard accessibility */
+
+.native-campus-intro button:focus-visible {
+  outline: 2px solid #ffd48a;
+  outline-offset: 4px;
+}
+
+/* Error fallback */
+
+.native-campus-intro__error {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 24px;
+
+  background: #071a45;
+  text-align: center;
+}
+
+.native-campus-intro__error h1 {
+  font-size: clamp(25px, 5vw, 45px);
+}
+
+.native-campus-intro__error p {
+  color: #bdd6f5;
+  font-size: 14px;
+}
+
+.native-campus-intro__error button {
+  padding: 13px 25px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #55d5ff;
+  color: #041532;
+
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .native-campus-intro__skip {
+    top: 18px;
+    right: 18px;
+
+    padding: 10px 15px;
+    font-size: 11px;
+  }
+
+  .native-campus-intro__card {
+    padding: 35px 22px;
+    border-radius: 18px;
+  }
+
+  .native-campus-intro__card h1 {
+    font-size: 25px;
+  }
+
+  .native-campus-intro__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .native-campus-intro__actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native-campus-intro__decision,
+  .native-campus-intro__card {
+    animation: none;
+  }
+}
