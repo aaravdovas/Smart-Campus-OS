@@ -124,47 +124,43 @@ const FACULTY_LINKS = [
     icon: LayoutDashboard,
   },
   {
+    label: "Assigned Courses",
+    path: "/app/faculty/demo/courses",
+    icon: BookOpen,
+  },
+  {
+    label: "Assigned Students",
+    path: "/app/faculty/demo/students",
+    icon: Users,
+  },
+  {
+    label: "Attendance Management",
+    path: "/app/faculty/demo/attendance",
+    icon: CalendarCheck,
+  },
+  {
+    label: "Marks Entry & Performance",
+    path: "/app/faculty/demo/marks",
+    icon: Award,
+  },
+  {
+    label: "Examination Schedule",
+    path: "/app/faculty/demo/examinations",
+    icon: FileSpreadsheet,
+  },
+  {
+    label: "Academic Notices",
+    path: "/app/faculty/demo/notices",
+    icon: BellRing,
+  },
+  {
     label: "Faculty Profile",
     path: "/app/profile",
     icon: User,
   },
 ];
 
-// Faculty modules remain locked until
-// their backend ownership APIs are ready.
-
-const FACULTY_UPCOMING = [
-  {
-    label: "Assigned Courses",
-    icon: BookOpen,
-    phase: "Phase 3",
-  },
-  {
-    label: "Assigned Students",
-    icon: Users,
-    phase: "Phase 3",
-  },
-  {
-    label: "Attendance Management",
-    icon: CalendarCheck,
-    phase: "Phase 3",
-  },
-  {
-    label: "Marks Entry & Performance",
-    icon: Award,
-    phase: "Phase 3",
-  },
-  {
-    label: "Examination Schedule",
-    icon: FileSpreadsheet,
-    phase: "Phase 3",
-  },
-  {
-    label: "Academic Notices",
-    icon: BellRing,
-    phase: "Phase 3",
-  },
-];
+const FACULTY_UPCOMING = [];
 
 // ==========================================
 // STUDENT PORTAL NAVIGATION

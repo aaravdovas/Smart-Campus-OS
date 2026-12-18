@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Users,
@@ -88,21 +89,21 @@ export default function FacultyDashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Upcoming Faculty Portal Modules
+              Faculty Academic Modules
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              These role-specific academic tools will be enabled in Phase 3 & Phase 5 with authenticated backend ownership checks.
+              Explore academic tools with sample records in presentation demo mode.
             </p>
           </div>
 
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-bold self-start">
             <Clock className="w-3.5 h-3.5" />
-            Scheduled for Phase 3
+            Presentation Demo
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {UPCOMING_FACULTY_FEATURES.map((feature) => {
+          {UPCOMING_FACULTY_FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <div
@@ -122,8 +123,20 @@ export default function FacultyDashboardPage() {
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                  <span>Faculty Scoped Access</span>
-                  <span>Upcoming</span>
+                  <span>Demo Module</span>
+                  <Link
+  to={`/app/faculty/demo/${[
+    "courses",
+    "students",
+    "attendance",
+    "marks",
+    "examinations",
+    "notices"
+  ][index]}`}
+  className="font-bold hover:underline"
+>
+  Open Module
+</Link>
                 </div>
               </div>
             );

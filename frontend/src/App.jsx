@@ -27,6 +27,10 @@ import AppLayout from "./components/layout/AppLayout";
 
 import AdminDashboardPage from "./pages/Dashboard/AdminDashboardPage";
 import FacultyDashboardPage from "./pages/Dashboard/FacultyDashboardPage";
+import FacultyCoursesPage from "./pages/Faculty/FacultyCoursesPage";
+import FacultyDemoPage from "./pages/Faculty/FacultyDemoPage";
+import AssignedCoursesPage from "./pages/Faculty/AssignedCoursesPage";
+import CourseWorkspace from "./pages/Faculty/CourseWorkspace";
 
 // Keep the currently working Academic Overview
 import StudentDashboardPage from "./pages/student/StudentDashboardDemoPage";
@@ -378,18 +382,62 @@ export default function App() {
           }
         />
 
-        {/* FACULTY DASHBOARD */}
+      
+{/* FACULTY DEMONSTRATION MODULES */}
 
         <Route
-          path="faculty/dashboard"
+          path="faculty/demo/:module"
           element={
-            <RoleProtectedRoute
-              allowedRoles={FACULTY_ROLES}
-            >
-              <FacultyDashboardPage />
+            <RoleProtectedRoute allowedRoles={FACULTY_ROLES}>
+              <FacultyDemoPage />
             </RoleProtectedRoute>
           }
         />
+
+        {/* FACULTY DASHBOARD */}
+
+<Route
+  path="faculty/dashboard"
+  element={
+    <RoleProtectedRoute allowedRoles={FACULTY_ROLES}>
+      <FacultyDashboardPage />
+    </RoleProtectedRoute>
+  }
+/>
+
+{/* ASSIGNED COURSES - TEACHING WORKSPACE (DEMO) */}
+
+        <Route
+          path="faculty/demo/courses"
+          element={
+            <RoleProtectedRoute allowedRoles={FACULTY_ROLES}>
+              <AssignedCoursesPage />
+            </RoleProtectedRoute>
+          }
+        />
+
+        {/* INDIVIDUAL FACULTY COURSE WORKSPACE */}
+
+        <Route
+          path="faculty/workspace/:courseId"
+          element={
+            <RoleProtectedRoute allowedRoles={FACULTY_ROLES}>
+              <CourseWorkspace />
+            </RoleProtectedRoute>
+          }
+        />
+
+        {/* FACULTY ASSIGNED COURSES — NEW */}
+
+<Route
+  path="faculty/courses"
+  element={
+    <RoleProtectedRoute allowedRoles={FACULTY_ROLES}>
+      <FacultyCoursesPage />
+    </RoleProtectedRoute>
+  }
+/>
+
 
         {/* ===================================
             STUDENT PORTAL

@@ -426,6 +426,110 @@ router.get(
 );
 
 // ==========================================
+// FACULTY PORTAL — MY ASSIGNED COURSES
+// GET /api/faculty/me/courses
+// ==========================================
+
+router.get(
+  '/faculty/me/courses',
+  verifyToken,
+  requireRoles(['Faculty']),
+  async (req, res) => {
+    try {
+      const db = await getDatabase();
+
+      // Identify faculty from authenticated JWT.
+      // Never trust a faculty ID supplied by the browser.
+
+      const faculty = await db.get(
+        `
+        SELECT
+          f.faculty_id AS facultyId,
+          f.name,
+          f.department_id AS departmentId,
+          d.name AS departmentName
+        FROM faculty f
+        LEFT JOIN departments d
+          ON d.department_id = f.department_id
+        WHERE f.user_id = ?
+        LIMIT 1
+        `,
+        [req.user.userId]
+      );
+
+      // The logged-in faculty account might
+      // not yet have a linked academic record.
+
+      if (!faculty) {
+        return res.json({
+          success: true,
+          academicRecordLinked: false,
+          faculty: null,
+          totalSubjects: 0,
+          subjects: [],
+          message:
+            'Faculty academic record is not linked yet.'
+        });
+      }
+
+      // Load only this faculty member's subjects.
+
+      const subjects = await db.all(
+        `
+        SELECT
+          s.subject_id AS id,
+          s.code,
+          s.name,
+          s.course_id AS courseId,
+          c.code AS courseCode,
+          c.name AS courseName,
+          s.department_id AS departmentId,
+          d.name AS departmentName,
+          s.semester,
+          s.credits,
+          s.subject_type AS type,
+          s.weekly_hours AS weeklyHours,
+          s.status
+        FROM subjects s
+
+        JOIN courses c
+          ON c.course_id = s.course_id
+
+        LEFT JOIN departments d
+          ON d.department_id = s.department_id
+
+        WHERE s.faculty_id = ?
+          AND s.status = 'Active'
+
+        ORDER BY s.semester, s.code
+        `,
+        [faculty.facultyId]
+      );
+
+      return res.json({
+        success: true,
+        academicRecordLinked: true,
+        faculty,
+        totalSubjects: subjects.length,
+        subjects
+      });
+
+    } catch (error) {
+      console.error(
+        'Faculty My Courses Error:',
+        error
+      );
+
+      return res.status(500).json({
+        success: false,
+        message:
+          'Could not load assigned courses.'
+      });
+    }
+  }
+);
+
+// ==========================================
 // PROTECTED ADMIN API ROUTES
 // ==========================================
 
