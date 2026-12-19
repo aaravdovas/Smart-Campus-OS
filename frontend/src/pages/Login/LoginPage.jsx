@@ -272,7 +272,7 @@ export default function LoginPage({
   : undefined,
       designation: selectedRole === 'faculty' ? formData.designation : undefined,
       adminOffice: selectedRole === 'admin' ? formData.adminOffice : undefined,
-      authorizationCode: selectedRole === 'admin' ? formData.authorizationCode.trim() : undefined,
+      authCode: selectedRole === 'admin' ? formData.authorizationCode.trim() : undefined,
       password: formData.password
     };
 
