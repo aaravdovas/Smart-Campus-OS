@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { timingSafeEqual } from "node:crypto";
@@ -135,6 +135,96 @@ async function requireAdmin(req, res, next) {
   }
 }
 
+
+// ==========================================
+// ONE-TIME COLLEGE ADMIN PASSWORD RESET
+// POST /api/auth/reset-admin-password
+// ==========================================
+
+router.post("/reset-admin-password", async (req, res) => {
+  try {
+    const resetCode = clean(req.body?.resetCode);
+    const email = clean(req.body?.email).toLowerCase();
+    const newPassword = req.body?.newPassword;
+    const expectedCode = process.env.ADMIN_PASSWORD_RESET_CODE;
+
+    if (
+      !expectedCode ||
+      !matchesAuthorizationCode(resetCode, expectedCode)
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Invalid recovery authorization code.",
+      });
+    }
+
+    if (
+      !email ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      typeof newPassword !== "string" ||
+      newPassword.length < 8 ||
+      newPassword.length > 128
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid email and password (8–128 characters) are required.",
+      });
+    }
+
+    const db = await getDatabase();
+
+    const admin = await db.get(
+      `
+      SELECT u.user_id
+      FROM users u
+      JOIN roles r ON r.role_id = u.role_id
+      WHERE LOWER(u.email) = LOWER(?)
+        AND r.role_name = 'College Admin'
+        AND u.is_active = 1
+      LIMIT 1
+      `,
+      [email]
+    );
+
+    if (!admin) {
+      return res.status(404).json({
+        success: false,
+        message: "Active College Admin account not found.",
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+
+    const result = await db.run(
+      `
+      UPDATE users
+      SET password_hash = ?
+      WHERE user_id = ?
+      `,
+      [passwordHash, admin.user_id]
+    );
+
+    if (result.changes !== 1) {
+      return res.status(500).json({
+        success: false,
+        message: "Password could not be updated.",
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: "College Admin password reset successfully.",
+    });
+
+  } catch (error) {
+    console.error("Admin Password Reset Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not reset administrator password.",
+    });
+  }
+});
 // ==========================================
 // 1. ACCOUNT REGISTRATION
 // POST /api/auth/register
